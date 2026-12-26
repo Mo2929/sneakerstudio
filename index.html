@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#09090f">
+    <meta name="description" content="Design a sneaker that feels like you. Welcome to SneakerStudio.">
+    <title>SneakerStudio — Make it yours</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="SneakerStudio home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Sneaker<span class="brand-light">Studio</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#customize">Customizer</a>
+        <a href="#collection">Collection</a>
+      </nav>
+      <a class="header-cta" href="#customize">Start creating <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="main">
+      <section class="hero page-shell" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> YOUR DESIGN. YOUR RULES.</p>
+          <h1 id="hero-title">Make it<br><span>yours.</span></h1>
+          <p class="hero-description">A blank canvas for your next favorite pair. Pick a color, make a statement, and bring your own kind of energy.</p>
+          <a class="button button-primary" href="#customize">Build your sneaker <span aria-hidden="true">→</span></a>
+          <div class="hero-note"><span class="note-line" aria-hidden="true"></span> MADE FOR YOUR EVERYDAY ROTATION</div>
+        </div>
+
+        <div class="hero-art" aria-label="NOVA-01 sneaker preview">
+          <div class="art-grid" aria-hidden="true"></div>
+          <span class="art-orbit orbit-one" aria-hidden="true"></span>
+          <span class="art-orbit orbit-two" aria-hidden="true"></span>
+          <div class="art-label"><span class="label-dot" aria-hidden="true"></span> STUDIO ORIGINAL <span class="label-divider">/</span> 001</div>
+          <svg class="sneaker-illustration" viewBox="0 0 620 410" role="img" aria-labelledby="sneaker-title sneaker-description">
+            <title id="sneaker-title">NOVA-01 custom sneaker</title>
+            <desc id="sneaker-description">An original futuristic low-top sneaker in violet with a sculpted white sole and electric blue details.</desc>
+            <defs>
+              <linearGradient id="sole-shade" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#f8fafc"/>
+                <stop offset="1" stop-color="#aab1c4"/>
+              </linearGradient>
+              <linearGradient id="upper-shade" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#a78bfa"/>
+                <stop offset="1" stop-color="var(--shoe-color, #7c5cff)"/>
+              </linearGradient>
+              <linearGradient id="heel-shade" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#27243d"/>
+                <stop offset="1" stop-color="#151520"/>
+              </linearGradient>
+              <filter id="shoe-shadow" x="-20%" y="-30%" width="140%" height="170%">
+                <feDropShadow dx="0" dy="20" stdDeviation="14" flood-color="#000000" flood-opacity=".55"/>
+              </filter>
+            </defs>
+            <ellipse cx="322" cy="335" rx="220" ry="23" fill="#05050a" opacity=".68"/>
+            <g id="sneaker-artwork" class="shoe-body" filter="url(#shoe-shadow)">
+              <path d="M91 279c23-11 51-18 76-35l47-77c8-13 24-18 38-11l62 31c29 15 55 34 78 56l61 21c22 8 39 27 44 49l2 11c2 12-7 22-19 22H133c-29 0-49-17-52-40-2-12 2-21 10-27Z" fill="url(#sole-shade)" stroke="#dce2ee" stroke-width="3"/>
+              <path d="m97 290 36 7c56 10 130 14 211 10 63-3 115-10 148-18l3 15c2 12-7 22-19 22H133c-21 0-38-9-46-23l10-13Z" fill="#272a39" opacity=".72"/>
+              <path d="m111 268 57-19c13-5 26-14 34-27l40-63c7-11 22-15 34-9l58 29c29 15 55 34 78 56l-48 14c-25 7-49 19-70 35l-20 15c-13 10-31 13-47 9l-100-25c-9-2-14-10-16-15Z" fill="url(#upper-shade)" stroke="#c4b5fd" stroke-width="3"/>
+              <path d="m290 181 6-10c4-7 13-10 21-6l26 13c28 14 53 33 76 54l-46 14c-16-15-34-28-53-38l-30-16Z" fill="#00d4ff" opacity=".88"/>
+              <path d="m201 222 32-49c5-8 16-10 24-5l27 16-27 55-38 27-26-11 8-33Z" fill="url(#heel-shade)" stroke="#55516d" stroke-width="2"/>
+              <path d="m240 177 42 24-25 50-35-21 18-53Z" fill="#09090f" opacity=".82"/>
+              <path d="m261 211 57 27M251 226l58 27M243 241l55 26" fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-width="5" opacity=".91"/>
+              <path d="m320 238 29 15-33 46c-11 15-31 20-48 12l-10-5 62-68Z" fill="#7461d1" opacity=".92"/>
+              <path d="m354 251 44-13 21 25-49 18-16-30Z" fill="#151520" opacity=".88"/>
+              <path d="m147 268 29-10M127 277l20-7" stroke="#00d4ff" stroke-linecap="round" stroke-width="5"/>
+              <path d="M111 288c49 13 112 18 181 17 62-1 115-8 157-19" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3" opacity=".72"/>
+              <path d="m441 289 24-6" stroke="#00d4ff" stroke-linecap="round" stroke-width="4"/>
+              <path d="m214 286 16 4" stroke="#09090f" stroke-linecap="round" stroke-width="3" opacity=".5"/>
+              <path d="m318 179 24 12" stroke="#f8fafc" stroke-linecap="round" stroke-width="3" opacity=".75"/>
+            </g>
+          </svg>
+          <div class="sneaker-caption">
+            <div><span class="caption-kicker">MEET YOUR CANVAS</span><h2>NOVA-01</h2></div>
+            <span class="caption-index">NO. 001 <span aria-hidden="true">↗</span></span>
+          </div>
+          <span class="art-spark spark-one" aria-hidden="true">✳</span>
+          <span class="art-spark spark-two" aria-hidden="true">✳</span>
+        </div>
+      </section>
+
+      <section class="customizer page-shell" id="customize" aria-labelledby="customizer-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE CREATIVE DEPARTMENT</p>
+            <h2 id="customizer-title">Your canvas<span class="accent-period">.</span></h2>
+          </div>
+          <p class="section-aside">Start with a color. The rest is up to you.</p>
+        </div>
+
+        <div class="customizer-layout">
+          <div class="preview-card">
+            <div class="preview-topline"><span>LIVE PREVIEW</span><span><i class="status-dot" aria-hidden="true"></i> NOVA-01 / SIDE</span></div>
+            <svg class="small-sneaker" viewBox="0 0 620 410" aria-hidden="true">
+              <use href="#sneaker-artwork"></use>
+            </svg>
+            <div class="preview-meta"><span>01 — 04</span><span>COLOR STUDY</span><span class="preview-arrow" aria-hidden="true">↗</span></div>
+          </div>
+
+          <div class="controls-card">
+            <div class="control-title"><div><span class="control-step">01</span><h3>Choose your color</h3></div><span class="control-required">REQUIRED</span></div>
+            <div class="color-options" role="group" aria-label="Sneaker color">
+              <button class="color-swatch selected" type="button" data-color="#7c5cff" aria-label="Violet" aria-pressed="true"><span class="swatch-violet" aria-hidden="true"></span><span>Violet</span></button>
+              <button class="color-swatch" type="button" data-color="#00a8c8" aria-label="Voltage blue" aria-pressed="false"><span class="swatch-blue" aria-hidden="true"></span><span>Voltage</span></button>
+              <button class="color-swatch" type="button" data-color="#e65b87" aria-label="Heat pink" aria-pressed="false"><span class="swatch-pink" aria-hidden="true"></span><span>Heat</span></button>
+              <button class="color-swatch" type="button" data-color="#c4ff4d" aria-label="Acid green" aria-pressed="false"><span class="swatch-green" aria-hidden="true"></span><span>Acid</span></button>
+            </div>
+            <div class="control-divider"></div>
+            <div class="control-title"><div><span class="control-step">02</span><h3>Make it yours</h3></div><span class="coming-soon">MORE OPTIONS SOON</span></div>
+            <label class="select-label" for="material">Upper material</label>
+            <div class="select-wrap"><select id="material" name="material"><option>Canvas</option><option>Suede</option><option>Leather</option></select><span aria-hidden="true">⌄</span></div>
+            <label class="select-label" for="size">Shoe size <span>EU</span></label>
+            <div class="select-wrap"><select id="size" name="size"><option value="" selected disabled>Select your size</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option><option>46</option><option>47</option></select><span aria-hidden="true">⌄</span></div>
+            <div class="price-summary"><div><span class="price-label">YOUR STARTING PRICE</span><strong>€89.99</strong></div><span class="price-note">A good place to start.</span></div>
+            <button class="button button-muted" type="button" disabled>Save your design <span aria-hidden="true">↗</span></button>
+            <p class="save-hint">Saving your design is coming soon.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="collection page-shell" id="collection" aria-labelledby="collection-title">
+        <div class="section-heading collection-heading">
+          <div>
+            <p class="eyebrow">A LITTLE INSPIRATION</p>
+            <h2 id="collection-title">Your collection<span class="accent-period">.</span></h2>
+          </div>
+          <span class="collection-count">0 DESIGNS</span>
+        </div>
+        <div class="empty-collection">
+          <div class="empty-icon" aria-hidden="true"><span>＋</span></div>
+          <p class="empty-title">Your next favorite starts here.</p>
+          <p class="empty-copy">Every great rotation begins with an idea. Make the first one yours.</p>
+          <a href="#customize" class="text-link">Create your first design <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#top" aria-label="SneakerStudio home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Sneaker<span class="brand-light">Studio</span></span>
+      </a>
+      <p>Made for the ones who make it their own.</p>
+      <span class="copyright">© <span id="current-year">2026</span> SNEAKERSTUDIO · A CREATIVE PROJECT</span>
+    </footer>
+  </body>
+</html>
