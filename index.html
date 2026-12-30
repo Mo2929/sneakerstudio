@@ -7,6 +7,7 @@
     <meta name="description" content="Design a sneaker that feels like you. Welcome to SneakerStudio.">
     <title>SneakerStudio — Make it yours</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/customizer-logic.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -43,11 +44,11 @@
             <desc id="sneaker-description">An original futuristic low-top sneaker in violet with a sculpted white sole and electric blue details.</desc>
             <defs>
               <linearGradient id="sole-shade" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#f8fafc"/>
-                <stop offset="1" stop-color="#aab1c4"/>
+                <stop offset="0" stop-color="var(--sole-highlight, #f8fafc)"/>
+                <stop offset="1" stop-color="color-mix(in srgb, var(--sole-color, #f8fafc) 72%, #151520)"/>
               </linearGradient>
               <linearGradient id="upper-shade" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stop-color="#a78bfa"/>
+                <stop offset="0" stop-color="var(--body-highlight, #a78bfa)"/>
                 <stop offset="1" stop-color="var(--shoe-color, #7c5cff)"/>
               </linearGradient>
               <linearGradient id="heel-shade" x1="0" x2="1" y1="0" y2="1">
@@ -61,17 +62,17 @@
             <ellipse cx="322" cy="335" rx="220" ry="23" fill="#05050a" opacity=".68"/>
             <g id="sneaker-artwork" class="shoe-body" filter="url(#shoe-shadow)">
               <path d="M91 279c23-11 51-18 76-35l47-77c8-13 24-18 38-11l62 31c29 15 55 34 78 56l61 21c22 8 39 27 44 49l2 11c2 12-7 22-19 22H133c-29 0-49-17-52-40-2-12 2-21 10-27Z" fill="url(#sole-shade)" stroke="#dce2ee" stroke-width="3"/>
-              <path d="m97 290 36 7c56 10 130 14 211 10 63-3 115-10 148-18l3 15c2 12-7 22-19 22H133c-21 0-38-9-46-23l10-13Z" fill="#272a39" opacity=".72"/>
+              <path d="m97 290 36 7c56 10 130 14 211 10 63-3 115-10 148-18l3 15c2 12-7 22-19 22H133c-21 0-38-9-46-23l10-13Z" fill="var(--sole-color, #272a39)" opacity=".72"/>
               <path d="m111 268 57-19c13-5 26-14 34-27l40-63c7-11 22-15 34-9l58 29c29 15 55 34 78 56l-48 14c-25 7-49 19-70 35l-20 15c-13 10-31 13-47 9l-100-25c-9-2-14-10-16-15Z" fill="url(#upper-shade)" stroke="#c4b5fd" stroke-width="3"/>
-              <path d="m290 181 6-10c4-7 13-10 21-6l26 13c28 14 53 33 76 54l-46 14c-16-15-34-28-53-38l-30-16Z" fill="#00d4ff" opacity=".88"/>
+              <path d="m290 181 6-10c4-7 13-10 21-6l26 13c28 14 53 33 76 54l-46 14c-16-15-34-28-53-38l-30-16Z" fill="var(--accent-color, #00d4ff)" opacity=".88"/>
               <path d="m201 222 32-49c5-8 16-10 24-5l27 16-27 55-38 27-26-11 8-33Z" fill="url(#heel-shade)" stroke="#55516d" stroke-width="2"/>
               <path d="m240 177 42 24-25 50-35-21 18-53Z" fill="#09090f" opacity=".82"/>
-              <path d="m261 211 57 27M251 226l58 27M243 241l55 26" fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-width="5" opacity=".91"/>
-              <path d="m320 238 29 15-33 46c-11 15-31 20-48 12l-10-5 62-68Z" fill="#7461d1" opacity=".92"/>
+              <path d="m261 211 57 27M251 226l58 27M243 241l55 26" fill="none" stroke="var(--lace-color, #f8fafc)" stroke-linecap="round" stroke-width="5" opacity=".91"/>
+              <path d="m320 238 29 15-33 46c-11 15-31 20-48 12l-10-5 62-68Z" fill="var(--accent-color, #7461d1)" opacity=".92"/>
               <path d="m354 251 44-13 21 25-49 18-16-30Z" fill="#151520" opacity=".88"/>
-              <path d="m147 268 29-10M127 277l20-7" stroke="#00d4ff" stroke-linecap="round" stroke-width="5"/>
-              <path d="M111 288c49 13 112 18 181 17 62-1 115-8 157-19" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3" opacity=".72"/>
-              <path d="m441 289 24-6" stroke="#00d4ff" stroke-linecap="round" stroke-width="4"/>
+              <path d="m147 268 29-10M127 277l20-7" stroke="var(--accent-color, #00d4ff)" stroke-linecap="round" stroke-width="5"/>
+              <path d="M111 288c49 13 112 18 181 17 62-1 115-8 157-19" fill="none" stroke="var(--sole-highlight, #fff)" stroke-linecap="round" stroke-width="3" opacity=".72"/>
+              <path d="m441 289 24-6" stroke="var(--accent-color, #00d4ff)" stroke-linecap="round" stroke-width="4"/>
               <path d="m214 286 16 4" stroke="#09090f" stroke-linecap="round" stroke-width="3" opacity=".5"/>
               <path d="m318 179 24 12" stroke="#f8fafc" stroke-linecap="round" stroke-width="3" opacity=".75"/>
             </g>
@@ -111,13 +112,31 @@
               <button class="color-swatch" type="button" data-color="#e65b87" aria-label="Heat pink" aria-pressed="false"><span class="swatch-pink" aria-hidden="true"></span><span>Heat</span></button>
               <button class="color-swatch" type="button" data-color="#c4ff4d" aria-label="Acid green" aria-pressed="false"><span class="swatch-green" aria-hidden="true"></span><span>Acid</span></button>
             </div>
+            <fieldset class="component-colors">
+              <legend>Customize each component</legend>
+              <label class="component-color" for="body-color"><span>Body</span><input id="body-color" type="color" value="#7c5cff" data-component="body"></label>
+              <label class="component-color" for="laces-color"><span>Laces</span><input id="laces-color" type="color" value="#f8fafc" data-component="laces"></label>
+              <label class="component-color" for="sole-color"><span>Sole</span><input id="sole-color" type="color" value="#f8fafc" data-component="sole"></label>
+              <label class="component-color" for="accents-color"><span>Accents</span><input id="accents-color" type="color" value="#00d4ff" data-component="accents"></label>
+            </fieldset>
             <div class="control-divider"></div>
-            <div class="control-title"><div><span class="control-step">02</span><h3>Make it yours</h3></div><span class="coming-soon">MORE OPTIONS SOON</span></div>
+            <div class="control-title"><div><span class="control-step">02</span><h3>Make it yours</h3></div></div>
             <label class="select-label" for="material">Upper material</label>
-            <div class="select-wrap"><select id="material" name="material"><option>Canvas</option><option>Suede</option><option>Leather</option></select><span aria-hidden="true">⌄</span></div>
+            <div class="select-wrap"><select id="material" name="material" aria-describedby="material-error"><option value="Canvas">Canvas</option><option value="Suede">Suede</option><option value="Leather">Leather</option></select><span aria-hidden="true">⌄</span></div>
+            <p class="field-error" id="material-error" aria-live="polite"></p>
             <label class="select-label" for="size">Shoe size <span>EU</span></label>
-            <div class="select-wrap"><select id="size" name="size"><option value="" selected disabled>Select your size</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option><option>46</option><option>47</option></select><span aria-hidden="true">⌄</span></div>
-            <div class="price-summary"><div><span class="price-label">YOUR STARTING PRICE</span><strong>€89.99</strong></div><span class="price-note">A good place to start.</span></div>
+            <div class="select-wrap"><select id="size" name="size" required aria-describedby="size-error"><option value="" selected disabled>Select your size</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option><option>46</option><option>47</option></select><span aria-hidden="true">⌄</span></div>
+            <p class="field-error" id="size-error" aria-live="polite"></p>
+            <label class="premium-option" for="premium-sole"><input id="premium-sole" type="checkbox"> <span>Premium sole <span>+€15.00</span></span></label>
+            <div class="price-summary" aria-live="polite" aria-atomic="true">
+              <span class="price-label">PRICE BREAKDOWN</span>
+              <dl class="price-breakdown">
+                <div><dt>Base price</dt><dd id="base-price">€89.99</dd></div>
+                <div><dt>Material</dt><dd id="material-price">Canvas · €0.00</dd></div>
+                <div><dt>Premium sole</dt><dd id="premium-price">€0.00</dd></div>
+              </dl>
+              <div class="price-total"><span>Total</span><strong id="total-price">€89.99</strong></div>
+            </div>
             <button class="button button-muted" type="button" disabled>Save your design <span aria-hidden="true">↗</span></button>
             <p class="save-hint">Saving your design is coming soon.</p>
           </div>
