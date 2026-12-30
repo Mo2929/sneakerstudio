@@ -20,6 +20,7 @@ const currencyFormatter = new Intl.NumberFormat("en-IE", {
   currency: "EUR",
 });
 let editingDesignId = null;
+let hasAttemptedSave = false;
 
 function formatPrice(cents) {
   return currencyFormatter.format(cents / 100);
@@ -112,6 +113,8 @@ function setEditingDesign(design) {
   updatePrice();
   setValidation(materialSelect, materialError, true, "");
   setValidation(sizeSelect, sizeError, true, "");
+  hasAttemptedSave = false;
+  designNameInput.setAttribute("aria-invalid", "false");
   designNameError.textContent = "";
   saveDesignButton.firstChild.textContent = "Update your design ";
   cancelEditButton.hidden = false;
@@ -208,6 +211,9 @@ function renderDesigns() {
 
 function resetEditingState() {
   editingDesignId = null;
+  hasAttemptedSave = false;
+  designNameInput.setAttribute("aria-invalid", "false");
+  designNameError.textContent = "";
   saveDesignButton.firstChild.textContent = "Save your design ";
   cancelEditButton.hidden = true;
   saveHint.textContent = "Choose a size and name to save your design.";
@@ -255,6 +261,7 @@ sizeSelect.addEventListener("change", () => {
 premiumSoleCheckbox.addEventListener("change", updatePrice);
 
 function validateForm() {
+  hasAttemptedSave = true;
   const nameValid = collectionStorage.validateDesignName(designNameInput.value);
   designNameInput.setAttribute("aria-invalid", String(!nameValid));
   designNameError.textContent = nameValid
@@ -271,6 +278,9 @@ saveDesignButton.addEventListener("click", () => {
   collectionError.hidden = true;
   if (!validateForm()) {
     saveHint.textContent = "Check the highlighted fields before saving.";
+    [materialSelect, sizeSelect, designNameInput]
+      .find((field) => field.getAttribute("aria-invalid") === "true")
+      ?.focus();
     return;
   }
 
@@ -303,10 +313,9 @@ cancelEditButton.addEventListener("click", () => {
 
 designNameInput.addEventListener("input", () => {
   const valid = collectionStorage.validateDesignName(designNameInput.value);
-  designNameInput.setAttribute("aria-invalid", String(!valid));
-  designNameError.textContent = valid || designNameInput.value.length === 0
-    ? ""
-    : "Use no more than 40 characters.";
+  const showError = !valid && (designNameInput.value.length > 0 || hasAttemptedSave);
+  designNameInput.setAttribute("aria-invalid", String(showError));
+  designNameError.textContent = showError ? "Enter a name of 1 to 40 characters." : "";
 });
 
 renderDesigns();
