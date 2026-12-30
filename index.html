@@ -8,6 +8,7 @@
     <title>SneakerStudio — Make it yours</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/customizer-logic.js" defer></script>
+    <script src="js/collection-storage.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -137,8 +138,12 @@
               </dl>
               <div class="price-total"><span>Total</span><strong id="total-price">€89.99</strong></div>
             </div>
-            <button class="button button-muted" type="button" disabled>Save your design <span aria-hidden="true">↗</span></button>
-            <p class="save-hint">Saving your design is coming soon.</p>
+            <label class="select-label" for="design-name">Design name</label>
+            <input id="design-name" class="design-name-input" name="design-name" type="text" maxlength="40" autocomplete="off" required aria-describedby="design-name-error">
+            <p class="field-error" id="design-name-error" aria-live="polite"></p>
+            <button class="button button-primary save-design-button" id="save-design" type="button">Save your design <span aria-hidden="true">↗</span></button>
+            <button class="button button-secondary cancel-edit-button" id="cancel-edit" type="button" hidden>Cancel editing</button>
+            <p class="save-hint" id="save-hint" aria-live="polite">Choose a size and name to save your design.</p>
           </div>
         </div>
       </section>
@@ -149,14 +154,16 @@
             <p class="eyebrow">A LITTLE INSPIRATION</p>
             <h2 id="collection-title">Your collection<span class="accent-period">.</span></h2>
           </div>
-          <span class="collection-count">0 DESIGNS</span>
+          <span class="collection-count" id="collection-count" aria-live="polite">0 DESIGNS</span>
         </div>
-        <div class="empty-collection">
+        <div class="empty-collection" id="empty-collection">
           <div class="empty-icon" aria-hidden="true"><span>＋</span></div>
           <p class="empty-title">Your next favorite starts here.</p>
           <p class="empty-copy">Every great rotation begins with an idea. Make the first one yours.</p>
           <a href="#customize" class="text-link">Create your first design <span aria-hidden="true">→</span></a>
         </div>
+        <div class="saved-designs" id="saved-designs" aria-live="polite"></div>
+        <p class="collection-error" id="collection-error" role="status" hidden></p>
       </section>
     </main>
 
