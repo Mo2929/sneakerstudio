@@ -311,6 +311,16 @@ input:focus-visible {
   animation: sneaker-enter 900ms cubic-bezier(.2, .7, .2, 1) 240ms both, sneaker-float 4s ease-in-out infinite;
 }
 
+#sneaker-artwork .material-layer {
+  display: none;
+}
+
+#sneaker-artwork[data-material="Canvas"] .canvas-weave,
+#sneaker-artwork[data-material="Suede"] .suede-matte,
+#sneaker-artwork[data-material="Leather"] .leather-gloss {
+  display: inline;
+}
+
 .art-label {
   position: absolute;
   top: 25px;

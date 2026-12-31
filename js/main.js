@@ -16,6 +16,7 @@ const collectionCount = document.querySelector("#collection-count");
 const collectionError = document.querySelector("#collection-error");
 const collectionStorage = window.SneakerCollectionStorage;
 const scrollShowcase = document.querySelector("[data-scroll-showcase]");
+const sneakerArtwork = document.querySelector("#sneaker-artwork");
 const currencyFormatter = new Intl.NumberFormat("en-IE", {
   style: "currency",
   currency: "EUR",
@@ -100,6 +101,7 @@ function setEditingDesign(design) {
   editingDesignId = design.id;
   designNameInput.value = design.name;
   materialSelect.value = design.material;
+  sneakerArtwork.dataset.material = design.material;
   sizeSelect.value = String(design.size);
   premiumSoleCheckbox.checked = design.premiumSole;
   componentColorInputs.forEach((input) => {
@@ -250,6 +252,7 @@ materialSelect.addEventListener("change", () => {
   setValidation(materialSelect, materialError, valid, "Choose Canvas, Suede, or Leather.");
   if (valid) {
     updatePrice();
+    sneakerArtwork.dataset.material = materialSelect.value;
   }
 });
 

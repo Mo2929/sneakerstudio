@@ -64,25 +64,49 @@
                 <stop offset=".58" stop-color="#070b18" stop-opacity=".42"/>
                 <stop offset="1" stop-color="#080b18" stop-opacity="0"/>
               </radialGradient>
+              <linearGradient id="leather-gloss" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#f8fafc" stop-opacity=".08"/>
+                <stop offset=".45" stop-color="#f8fafc" stop-opacity=".42"/>
+                <stop offset="1" stop-color="#f8fafc" stop-opacity=".04"/>
+              </linearGradient>
+              <pattern id="canvas-weave" width="8" height="8" patternUnits="userSpaceOnUse">
+                <path d="M0 2h8M2 0v8" fill="none" stroke="#f8fafc" stroke-opacity=".2" stroke-width=".6"/>
+                <path d="M0 6h8M6 0v8" fill="none" stroke="#101528" stroke-opacity=".18" stroke-width=".6"/>
+              </pattern>
               <filter id="shoe-shadow" x="-20%" y="-30%" width="140%" height="170%">
                 <feDropShadow dx="0" dy="18" stdDeviation="12" flood-color="#02040b" flood-opacity=".48"/>
               </filter>
             </defs>
             <ellipse cx="322" cy="335" rx="220" ry="23" fill="url(#ground-shade)" opacity=".8"/>
-            <g id="sneaker-artwork" class="shoe-body" filter="url(#shoe-shadow)">
+            <g id="sneaker-artwork" class="shoe-body" data-material="Canvas" filter="url(#shoe-shadow)">
               <path d="M91 279c23-11 51-18 76-35l47-77c8-13 24-18 38-11l62 31c29 15 55 34 78 56l61 21c22 8 39 27 44 49l2 11c2 12-7 22-19 22H133c-29 0-49-17-52-40-2-12 2-21 10-27Z" fill="url(#sole-shade)" stroke="var(--sole-highlight, #f8fafc)" stroke-width="3" stroke-opacity=".78"/>
               <path d="m97 290 36 7c56 10 130 14 211 10 63-3 115-10 148-18l3 15c2 12-7 22-19 22H133c-21 0-38-9-46-23l10-13Z" fill="var(--sole-color, #272a39)" opacity=".72"/>
               <path d="m111 268 57-19c13-5 26-14 34-27l40-63c7-11 22-15 34-9l58 29c29 15 55 34 78 56l-48 14c-25 7-49 19-70 35l-20 15c-13 10-31 13-47 9l-100-25c-9-2-14-10-16-15Z" fill="url(#upper-shade)" stroke="var(--body-highlight, #a78bfa)" stroke-width="3" stroke-opacity=".8"/>
+              <path class="material-layer canvas-weave" d="m111 268 57-19c13-5 26-14 34-27l40-63c7-11 22-15 34-9l58 29c29 15 55 34 78 56l-48 14c-25 7-49 19-70 35l-20 15c-13 10-31 13-47 9l-100-25c-9-2-14-10-16-15Z" fill="url(#canvas-weave)" opacity=".22"/>
+              <path class="material-layer suede-matte" d="m111 268 57-19c13-5 26-14 34-27l40-63c7-11 22-15 34-9l58 29c29 15 55 34 78 56l-48 14c-25 7-49 19-70 35l-20 15c-13 10-31 13-47 9l-100-25c-9-2-14-10-16-15Z" fill="color-mix(in srgb, var(--shoe-color, #7c3aed) 84%, #11172b)" opacity=".2"/>
+              <path class="material-layer leather-gloss" d="m220 194 20-32c7-10 20-13 30-7l48 26c24 13 47 30 66 48" fill="none" stroke="url(#leather-gloss)" stroke-linecap="round" stroke-width="8" opacity=".8"/>
               <path d="m218 197 24-37c7-10 20-13 30-7l37 20" fill="none" stroke="var(--body-highlight, #a78bfa)" stroke-linecap="round" stroke-width="4" opacity=".42"/>
+              <path d="M126 260l39-13c14-5 26-14 34-27l37-56" fill="none" stroke="var(--body-highlight, #a78bfa)" stroke-dasharray="1.5 4.5" stroke-linecap="round" stroke-width="1.5" opacity=".62"/>
+              <path d="M350 251c15 12 27 26 37 42" fill="none" stroke="#dbeafe" stroke-dasharray="1.5 4.5" stroke-linecap="round" stroke-width="1.5" opacity=".56"/>
               <path d="m290 181 6-10c4-7 13-10 21-6l26 13c28 14 53 33 76 54l-46 14c-16-15-34-28-53-38l-30-16Z" fill="var(--accent-color, #67e8f9)" opacity=".88"/>
               <path d="m201 222 32-49c5-8 16-10 24-5l27 16-27 55-38 27-26-11 8-33Z" fill="url(#heel-shade)" stroke="#55516d" stroke-width="2"/>
               <path d="m240 177 42 24-25 50-35-21 18-53Z" fill="#080b18" opacity=".82"/>
-              <path d="m261 211 57 27M251 226l58 27M243 241l55 26" fill="none" stroke="var(--lace-color, #f8fafc)" stroke-linecap="round" stroke-width="5" opacity=".91"/>
+              <path d="m261 211 48 42M251 226l67 12M243 241l55 26" fill="none" stroke="var(--lace-color, #f8fafc)" stroke-linecap="round" stroke-width="4.5" opacity=".91"/>
+              <path d="m263 210 44 38M253 225l63 11M245 240l51 24" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="1.2" opacity=".38"/>
+              <g class="lace-eyelets">
+                <circle cx="261" cy="211" r="4" fill="#101528" stroke="#dbeafe" stroke-opacity=".78" stroke-width="1.2"/>
+                <circle cx="251" cy="226" r="4" fill="#101528" stroke="#dbeafe" stroke-opacity=".78" stroke-width="1.2"/>
+                <circle cx="243" cy="241" r="4" fill="#101528" stroke="#dbeafe" stroke-opacity=".78" stroke-width="1.2"/>
+                <circle cx="318" cy="238" r="3.5" fill="#101528" stroke="#dbeafe" stroke-opacity=".68" stroke-width="1.1"/>
+                <circle cx="309" cy="253" r="3.5" fill="#101528" stroke="#dbeafe" stroke-opacity=".68" stroke-width="1.1"/>
+                <circle cx="298" cy="267" r="3.5" fill="#101528" stroke="#dbeafe" stroke-opacity=".68" stroke-width="1.1"/>
+              </g>
               <path d="m320 238 29 15-33 46c-11 15-31 20-48 12l-10-5 62-68Z" fill="var(--accent-color, #7c3aed)" opacity=".92"/>
               <path d="m354 251 44-13 21 25-49 18-16-30Z" fill="#151520" opacity=".88"/>
               <path d="m147 268 29-10M127 277l20-7" stroke="var(--accent-color, #67e8f9)" stroke-linecap="round" stroke-width="5"/>
               <path d="M111 288c49 13 112 18 181 17 62-1 115-8 157-19" fill="none" stroke="var(--sole-highlight, #fff)" stroke-linecap="round" stroke-width="3" opacity=".72"/>
               <path d="M115 307c60 13 125 15 193 13 58-2 105-8 143-16" fill="none" stroke="#101528" stroke-linecap="round" stroke-width="2" opacity=".38"/>
+              <path d="M141 317c68 8 149 8 222 2" fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-width="1.2" opacity=".34"/>
               <path d="m441 289 24-6" stroke="var(--accent-color, #67e8f9)" stroke-linecap="round" stroke-width="4"/>
               <path d="m214 286 16 4" stroke="#080b18" stroke-linecap="round" stroke-width="3" opacity=".5"/>
               <path d="m318 179 24 12" stroke="#f8fafc" stroke-linecap="round" stroke-width="3" opacity=".75"/>
