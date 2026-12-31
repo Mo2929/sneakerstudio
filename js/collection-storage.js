@@ -13,11 +13,16 @@
   const COLOR_COMPONENTS = Object.freeze(["body", "laces", "sole", "accents"]);
   const HEX_COLOR = /^#[\da-f]{6}$/i;
   const DESIGN_NAME_MAX_LENGTH = 40;
+  const DESIGN_ID_MAX_LENGTH = 128;
 
   function validateDesignName(name) {
     return typeof name === "string"
       && name.trim().length > 0
       && name.length <= DESIGN_NAME_MAX_LENGTH;
+  }
+
+  function validateDesignId(id) {
+    return typeof id === "string" && id.length > 0 && id.length <= DESIGN_ID_MAX_LENGTH;
   }
 
   function validateDesign(design) {
@@ -54,7 +59,7 @@
       }
       const ids = new Set(designs.map((design) => design.id));
       if (ids.size !== designs.length
-        || designs.some((design) => typeof design.id !== "string" || design.id.length === 0)) {
+        || designs.some((design) => !validateDesignId(design.id))) {
         return [];
       }
       return designs;
@@ -77,7 +82,7 @@
     let id;
     do {
       id = createId();
-    } while (typeof id !== "string" || id.length === 0 || designs.some((item) => item.id === id));
+    } while (!validateDesignId(id) || designs.some((item) => item.id === id));
 
     const savedDesign = {
       id,
@@ -93,7 +98,7 @@
   }
 
   function updateDesign(storage, id, design) {
-    if (typeof id !== "string" || id.length === 0 || !validateDesign(design)) {
+    if (!validateDesignId(id) || !validateDesign(design)) {
       throw new TypeError("Design details are invalid.");
     }
 

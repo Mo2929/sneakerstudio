@@ -125,4 +125,9 @@ test("returns an empty collection for corrupted or invalid stored data", () => {
     [STORAGE_KEY]: JSON.stringify([makeDesign({ material: "Nylon" })]),
   });
   assert.deepEqual(getDesigns(invalidDesign), []);
+
+  const invalidId = createMemoryStorage({
+    [STORAGE_KEY]: JSON.stringify([{ ...makeDesign(), id: "x".repeat(129) }]),
+  });
+  assert.deepEqual(getDesigns(invalidId), []);
 });

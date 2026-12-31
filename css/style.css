@@ -675,7 +675,7 @@ input:focus-visible {
 
 .select-wrap select:invalid,
 .select-wrap select option:disabled {
-  color: #77798d;
+  color: #898b9e;
 }
 
 .select-wrap > span {
@@ -949,6 +949,10 @@ input:focus-visible {
   text-align: center;
 }
 
+.empty-collection[hidden] {
+  display: none;
+}
+
 .empty-icon {
   width: 37px;
   height: 37px;
@@ -1010,7 +1014,7 @@ input:focus-visible {
 }
 
 .copyright {
-  color: #77798d;
+  color: #898b9e;
   font-size: 7px;
   letter-spacing: .9px;
 }
@@ -1282,10 +1286,12 @@ input:focus-visible {
 
 @media (max-width: 360px) {
   .color-options {
+    flex-wrap: wrap;
     gap: 8px;
   }
 
   .color-swatch {
-    min-width: 46px;
+    min-width: 44px;
+    flex: 1 1 44px;
   }
 }
