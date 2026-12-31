@@ -305,7 +305,7 @@ input:focus-visible {
   overflow: visible;
   transform: rotate(-8deg) translate(0, 9px);
   filter: drop-shadow(0 10px 35px rgba(124, 92, 255, .17));
-  animation: float-in 1s ease-out both;
+  animation: float-in 1s ease-out both, sneaker-float 4s ease-in-out infinite;
 }
 
 .art-label {
@@ -1030,6 +1030,12 @@ input:focus-visible {
   }
 }
 
+@keyframes sneaker-float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
 @media (max-width: 800px) {
   .site-header,
   .page-shell {
@@ -1281,6 +1287,10 @@ input:focus-visible {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+
+  .sneaker-illustration {
+    animation: none;
   }
 }
 
