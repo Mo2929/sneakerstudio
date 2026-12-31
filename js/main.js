@@ -1,5 +1,5 @@
 const colorSwatches = document.querySelectorAll(".color-swatch");
-const sneakerIllustrations = document.querySelectorAll(".sneaker-illustration, .small-sneaker");
+const sneakerIllustrations = document.querySelectorAll(".sneaker-illustration, .small-sneaker, .showcase-sneaker");
 const componentColorInputs = document.querySelectorAll("[data-component]");
 const materialSelect = document.querySelector("#material");
 const sizeSelect = document.querySelector("#size");
@@ -15,6 +15,7 @@ const emptyCollection = document.querySelector("#empty-collection");
 const collectionCount = document.querySelector("#collection-count");
 const collectionError = document.querySelector("#collection-error");
 const collectionStorage = window.SneakerCollectionStorage;
+const scrollShowcase = document.querySelector("[data-scroll-showcase]");
 const currencyFormatter = new Intl.NumberFormat("en-IE", {
   style: "currency",
   currency: "EUR",
@@ -322,4 +323,32 @@ renderDesigns();
 
 if (currentYear) {
   currentYear.textContent = String(new Date().getFullYear());
+}
+
+if (scrollShowcase && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let showcaseFrameRequested = false;
+
+  function updateScrollShowcase() {
+    showcaseFrameRequested = false;
+    const scrollDistance = scrollShowcase.offsetHeight - window.innerHeight;
+    const progress = scrollDistance > 0
+      ? Math.min(1, Math.max(0, -scrollShowcase.getBoundingClientRect().top / scrollDistance))
+      : 0;
+
+    scrollShowcase.style.setProperty("--showcase-progress", progress.toFixed(3));
+    scrollShowcase.style.setProperty("--showcase-scale", (1 + progress * 0.2).toFixed(3));
+    scrollShowcase.style.setProperty("--showcase-y", `${(-progress * 18).toFixed(1)}px`);
+    scrollShowcase.setAttribute("data-scroll-active", "");
+  }
+
+  function requestShowcaseFrame() {
+    if (!showcaseFrameRequested) {
+      showcaseFrameRequested = true;
+      window.requestAnimationFrame(updateScrollShowcase);
+    }
+  }
+
+  window.addEventListener("scroll", requestShowcaseFrame, { passive: true });
+  window.addEventListener("resize", requestShowcaseFrame);
+  updateScrollShowcase();
 }

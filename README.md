@@ -13,6 +13,7 @@ SneakerStudio is an interactive browser-based sneaker customizer for creating fi
 - Design naming and validation
 - Saved-design collection with live item counts
 - Reopen/edit and delete actions for saved designs
+- Scroll-driven NOVA-01 showcase with a static reduced-motion presentation
 - Responsive Neon Streetwear interface
 - Accessible form labels, validation messages, focus states, and keyboard-friendly controls
 

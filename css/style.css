@@ -380,6 +380,137 @@ input:focus-visible {
   font-size: 10px;
 }
 
+.showcase {
+  height: 180vh;
+  min-height: 1100px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #0b0b12;
+}
+
+.showcase-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 620px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.showcase-stage::before {
+  position: absolute;
+  z-index: -1;
+  top: 43%;
+  left: 50%;
+  width: min(58vw, 700px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91, 67, 163, .13), rgba(11, 11, 18, 0) 68%);
+  content: "";
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.showcase-heading {
+  position: absolute;
+  z-index: 1;
+  top: clamp(70px, 12vh, 112px);
+  left: max(40px, calc((100% - var(--page-width)) / 2));
+  will-change: opacity;
+}
+
+.showcase-heading .eyebrow {
+  margin-bottom: 16px;
+}
+
+.showcase-heading h2 {
+  margin: 0;
+  font-size: clamp(48px, 7.3vw, 88px);
+  font-weight: 740;
+  letter-spacing: -.075em;
+  line-height: .91;
+}
+
+.showcase-heading h2 span {
+  color: #aa91ee;
+}
+
+.showcase-heading > p:last-child,
+.showcase-detail > p:last-child {
+  color: #a5a6b5;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.showcase-heading > p:last-child {
+  margin: 19px 0 0;
+}
+
+.showcase-sneaker {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: min(82vw, 990px);
+  overflow: visible;
+  filter: drop-shadow(0 22px 35px rgba(0, 0, 0, .38));
+  transform: translate3d(-50%, calc(-50% + var(--showcase-y, 0px)), 0) scale(var(--showcase-scale, 1));
+  transform-origin: center;
+  will-change: transform;
+}
+
+.showcase-detail {
+  position: absolute;
+  right: max(40px, calc((100% - var(--page-width)) / 2));
+  bottom: clamp(48px, 9vh, 86px);
+  width: min(280px, 35vw);
+  text-align: right;
+}
+
+.showcase-detail-index {
+  margin: 0 0 12px;
+  color: #aaa0c8;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.showcase-detail-index span {
+  padding: 0 5px;
+  color: #77798d;
+}
+
+.showcase-detail h3 {
+  margin: 0;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -.065em;
+  line-height: .98;
+}
+
+.showcase-detail > p:last-child {
+  margin: 13px 0 0;
+}
+
+.showcase-side-note {
+  position: absolute;
+  top: 50%;
+  left: max(17px, calc((100% - var(--page-width)) / 2 - 22px));
+  color: #747587;
+  font-size: 7px;
+  font-weight: 650;
+  letter-spacing: 1.2px;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.showcase[data-scroll-active] .showcase-heading {
+  opacity: calc(1 - var(--showcase-progress, 0));
+}
+
+.showcase[data-scroll-active] .showcase-detail {
+  opacity: var(--showcase-progress, 0);
+}
+
 .customizer {
   padding-top: 64px;
   padding-bottom: 79px;
@@ -1069,6 +1200,22 @@ input:focus-visible {
     font-size: clamp(62px, 10vw, 82px);
   }
 
+  .showcase-heading {
+    left: 24px;
+  }
+
+  .showcase-sneaker {
+    width: 94vw;
+  }
+
+  .showcase-detail {
+    right: 24px;
+  }
+
+  .showcase-side-note {
+    left: 12px;
+  }
+
   .orbit-one {
     width: 330px;
   }
@@ -1172,6 +1319,57 @@ input:focus-visible {
     height: clamp(270px, 76vw, 365px);
     margin-top: 5px;
     overflow: hidden;
+  }
+
+  .showcase {
+    height: 165vh;
+    min-height: 990px;
+  }
+
+  .showcase-stage {
+    min-height: 590px;
+  }
+
+  .showcase-heading {
+    top: 10vh;
+    right: 24px;
+    left: 24px;
+  }
+
+  .showcase-heading .eyebrow {
+    margin-bottom: 13px;
+  }
+
+  .showcase-heading h2 {
+    font-size: clamp(45px, 12vw, 64px);
+  }
+
+  .showcase-heading > p:last-child {
+    margin-top: 13px;
+  }
+
+  .showcase-sneaker {
+    top: 53%;
+    width: 108vw;
+  }
+
+  .showcase-detail {
+    right: 24px;
+    bottom: 45px;
+    width: min(230px, 68vw);
+  }
+
+  .showcase-detail h3 {
+    font-size: 36px;
+  }
+
+  .showcase-detail > p:last-child {
+    margin-top: 9px;
+    font-size: 10px;
+  }
+
+  .showcase-side-note {
+    display: none;
   }
 
   .orbit-two {
@@ -1304,6 +1502,16 @@ input:focus-visible {
   .sneaker-illustration,
   .hero h1 {
     animation: none;
+  }
+
+  .showcase-heading,
+  .showcase-detail {
+    opacity: 1 !important;
+  }
+
+  .showcase-sneaker {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+    will-change: auto;
   }
 }
 
