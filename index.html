@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#09090f">
+    <meta name="theme-color" content="#080b18">
     <meta name="description" content="Design a sneaker that feels like you. Welcome to SneakerStudio.">
     <title>SneakerStudio — Make it yours</title>
     <link rel="stylesheet" href="css/style.css">
@@ -46,35 +46,45 @@
             <defs>
               <linearGradient id="sole-shade" x1="0" x2="0" y1="0" y2="1">
                 <stop offset="0" stop-color="var(--sole-highlight, #f8fafc)"/>
-                <stop offset="1" stop-color="color-mix(in srgb, var(--sole-color, #f8fafc) 72%, #151520)"/>
+                <stop offset=".2" stop-color="color-mix(in srgb, var(--sole-highlight, #f8fafc) 74%, var(--sole-color, #f8fafc))"/>
+                <stop offset=".58" stop-color="color-mix(in srgb, var(--sole-color, #f8fafc) 88%, #cbd5e1)"/>
+                <stop offset="1" stop-color="color-mix(in srgb, var(--sole-color, #f8fafc) 72%, #101528)"/>
               </linearGradient>
               <linearGradient id="upper-shade" x1="0" x2="1" y1="0" y2="1">
                 <stop offset="0" stop-color="var(--body-highlight, #a78bfa)"/>
-                <stop offset="1" stop-color="var(--shoe-color, #7c5cff)"/>
+                <stop offset=".34" stop-color="color-mix(in srgb, var(--shoe-color, #7c3aed) 78%, white)"/>
+                <stop offset="1" stop-color="var(--shoe-color, #7c3aed)"/>
               </linearGradient>
               <linearGradient id="heel-shade" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stop-color="#27243d"/>
-                <stop offset="1" stop-color="#151520"/>
+                <stop offset="0" stop-color="#37305a"/>
+                <stop offset="1" stop-color="#11172b"/>
               </linearGradient>
+              <radialGradient id="ground-shade">
+                <stop offset="0" stop-color="#02040b" stop-opacity=".8"/>
+                <stop offset=".58" stop-color="#070b18" stop-opacity=".42"/>
+                <stop offset="1" stop-color="#080b18" stop-opacity="0"/>
+              </radialGradient>
               <filter id="shoe-shadow" x="-20%" y="-30%" width="140%" height="170%">
-                <feDropShadow dx="0" dy="20" stdDeviation="14" flood-color="#000000" flood-opacity=".55"/>
+                <feDropShadow dx="0" dy="18" stdDeviation="12" flood-color="#02040b" flood-opacity=".48"/>
               </filter>
             </defs>
-            <ellipse cx="322" cy="335" rx="220" ry="23" fill="#05050a" opacity=".68"/>
+            <ellipse cx="322" cy="335" rx="220" ry="23" fill="url(#ground-shade)" opacity=".8"/>
             <g id="sneaker-artwork" class="shoe-body" filter="url(#shoe-shadow)">
-              <path d="M91 279c23-11 51-18 76-35l47-77c8-13 24-18 38-11l62 31c29 15 55 34 78 56l61 21c22 8 39 27 44 49l2 11c2 12-7 22-19 22H133c-29 0-49-17-52-40-2-12 2-21 10-27Z" fill="url(#sole-shade)" stroke="#dce2ee" stroke-width="3"/>
+              <path d="M91 279c23-11 51-18 76-35l47-77c8-13 24-18 38-11l62 31c29 15 55 34 78 56l61 21c22 8 39 27 44 49l2 11c2 12-7 22-19 22H133c-29 0-49-17-52-40-2-12 2-21 10-27Z" fill="url(#sole-shade)" stroke="var(--sole-highlight, #f8fafc)" stroke-width="3" stroke-opacity=".78"/>
               <path d="m97 290 36 7c56 10 130 14 211 10 63-3 115-10 148-18l3 15c2 12-7 22-19 22H133c-21 0-38-9-46-23l10-13Z" fill="var(--sole-color, #272a39)" opacity=".72"/>
-              <path d="m111 268 57-19c13-5 26-14 34-27l40-63c7-11 22-15 34-9l58 29c29 15 55 34 78 56l-48 14c-25 7-49 19-70 35l-20 15c-13 10-31 13-47 9l-100-25c-9-2-14-10-16-15Z" fill="url(#upper-shade)" stroke="#c4b5fd" stroke-width="3"/>
-              <path d="m290 181 6-10c4-7 13-10 21-6l26 13c28 14 53 33 76 54l-46 14c-16-15-34-28-53-38l-30-16Z" fill="var(--accent-color, #00d4ff)" opacity=".88"/>
+              <path d="m111 268 57-19c13-5 26-14 34-27l40-63c7-11 22-15 34-9l58 29c29 15 55 34 78 56l-48 14c-25 7-49 19-70 35l-20 15c-13 10-31 13-47 9l-100-25c-9-2-14-10-16-15Z" fill="url(#upper-shade)" stroke="var(--body-highlight, #a78bfa)" stroke-width="3" stroke-opacity=".8"/>
+              <path d="m218 197 24-37c7-10 20-13 30-7l37 20" fill="none" stroke="var(--body-highlight, #a78bfa)" stroke-linecap="round" stroke-width="4" opacity=".42"/>
+              <path d="m290 181 6-10c4-7 13-10 21-6l26 13c28 14 53 33 76 54l-46 14c-16-15-34-28-53-38l-30-16Z" fill="var(--accent-color, #67e8f9)" opacity=".88"/>
               <path d="m201 222 32-49c5-8 16-10 24-5l27 16-27 55-38 27-26-11 8-33Z" fill="url(#heel-shade)" stroke="#55516d" stroke-width="2"/>
-              <path d="m240 177 42 24-25 50-35-21 18-53Z" fill="#09090f" opacity=".82"/>
+              <path d="m240 177 42 24-25 50-35-21 18-53Z" fill="#080b18" opacity=".82"/>
               <path d="m261 211 57 27M251 226l58 27M243 241l55 26" fill="none" stroke="var(--lace-color, #f8fafc)" stroke-linecap="round" stroke-width="5" opacity=".91"/>
-              <path d="m320 238 29 15-33 46c-11 15-31 20-48 12l-10-5 62-68Z" fill="var(--accent-color, #7461d1)" opacity=".92"/>
+              <path d="m320 238 29 15-33 46c-11 15-31 20-48 12l-10-5 62-68Z" fill="var(--accent-color, #7c3aed)" opacity=".92"/>
               <path d="m354 251 44-13 21 25-49 18-16-30Z" fill="#151520" opacity=".88"/>
-              <path d="m147 268 29-10M127 277l20-7" stroke="var(--accent-color, #00d4ff)" stroke-linecap="round" stroke-width="5"/>
+              <path d="m147 268 29-10M127 277l20-7" stroke="var(--accent-color, #67e8f9)" stroke-linecap="round" stroke-width="5"/>
               <path d="M111 288c49 13 112 18 181 17 62-1 115-8 157-19" fill="none" stroke="var(--sole-highlight, #fff)" stroke-linecap="round" stroke-width="3" opacity=".72"/>
-              <path d="m441 289 24-6" stroke="var(--accent-color, #00d4ff)" stroke-linecap="round" stroke-width="4"/>
-              <path d="m214 286 16 4" stroke="#09090f" stroke-linecap="round" stroke-width="3" opacity=".5"/>
+              <path d="M115 307c60 13 125 15 193 13 58-2 105-8 143-16" fill="none" stroke="#101528" stroke-linecap="round" stroke-width="2" opacity=".38"/>
+              <path d="m441 289 24-6" stroke="var(--accent-color, #67e8f9)" stroke-linecap="round" stroke-width="4"/>
+              <path d="m214 286 16 4" stroke="#080b18" stroke-linecap="round" stroke-width="3" opacity=".5"/>
               <path d="m318 179 24 12" stroke="#f8fafc" stroke-linecap="round" stroke-width="3" opacity=".75"/>
             </g>
           </svg>
@@ -129,17 +139,17 @@
           <div class="controls-card">
             <div class="control-title"><div><span class="control-step">01</span><h3>Choose your color</h3></div><span class="control-required">REQUIRED</span></div>
             <div class="color-options" role="group" aria-label="Sneaker color">
-              <button class="color-swatch selected" type="button" data-color="#7c5cff" aria-label="Violet" aria-pressed="true"><span class="swatch-violet" aria-hidden="true"></span><span>Violet</span></button>
-              <button class="color-swatch" type="button" data-color="#00a8c8" aria-label="Voltage blue" aria-pressed="false"><span class="swatch-blue" aria-hidden="true"></span><span>Voltage</span></button>
+              <button class="color-swatch selected" type="button" data-color="#7c3aed" aria-label="Violet" aria-pressed="true"><span class="swatch-violet" aria-hidden="true"></span><span>Violet</span></button>
+              <button class="color-swatch" type="button" data-color="#2563eb" aria-label="Voltage blue" aria-pressed="false"><span class="swatch-blue" aria-hidden="true"></span><span>Voltage</span></button>
               <button class="color-swatch" type="button" data-color="#e65b87" aria-label="Heat pink" aria-pressed="false"><span class="swatch-pink" aria-hidden="true"></span><span>Heat</span></button>
               <button class="color-swatch" type="button" data-color="#c4ff4d" aria-label="Acid green" aria-pressed="false"><span class="swatch-green" aria-hidden="true"></span><span>Acid</span></button>
             </div>
             <fieldset class="component-colors">
               <legend>Customize each component</legend>
-              <label class="component-color" for="body-color"><span>Body</span><input id="body-color" type="color" value="#7c5cff" data-component="body"></label>
+              <label class="component-color" for="body-color"><span>Body</span><input id="body-color" type="color" value="#7c3aed" data-component="body"></label>
               <label class="component-color" for="laces-color"><span>Laces</span><input id="laces-color" type="color" value="#f8fafc" data-component="laces"></label>
               <label class="component-color" for="sole-color"><span>Sole</span><input id="sole-color" type="color" value="#f8fafc" data-component="sole"></label>
-              <label class="component-color" for="accents-color"><span>Accents</span><input id="accents-color" type="color" value="#00d4ff" data-component="accents"></label>
+              <label class="component-color" for="accents-color"><span>Accents</span><input id="accents-color" type="color" value="#67e8f9" data-component="accents"></label>
             </fieldset>
             <div class="control-divider"></div>
             <div class="control-title"><div><span class="control-step">02</span><h3>Make it yours</h3></div></div>
